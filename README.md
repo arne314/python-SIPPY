@@ -63,6 +63,8 @@ SIPPY is distributed as a package, with the following notable items in the struc
 │   │   └── Core functions used by identification routines and other utilities (see user_guide for details).
 │   ├── functionset_OPT.py
 │   │   └── Nonlinear optimization routines used by some identification methods.
+│   ├── io_grad.py
+│   │   └── Gradient-based Output-Error identification (OE_mod="GRAD").
 │   └── functionsetSIM.py
 │       └── Additional functions for Subspace identification and state-space model utilities (see user_guide for details).
 └── Examples/
@@ -77,6 +79,8 @@ SIPPY is distributed as a package, with the following notable items in the struc
     │   └── Example: Identification_code usage for State-space systems.
     ├── Ex_OPT_GEN-INOUT.py
     │   └── Example: Input-output structure identification using optimization methods.
+    ├── Ex_OE_GRAD.py
+    │   └── Example: Gradient-based Output-Error identification.
     ├── Ex_RECURSIVE.py
     │   └── Example: Input-output structure identification using recursive methods.
     └── Ex_CST.py
