@@ -664,6 +664,61 @@ def system_identification(
                     Yid,
                 )
 
+            # GRADIENT-BASED
+            elif OE_mod == "GRAD":
+                from . import io_grad, io_optMIMO
+
+                (
+                    DENOMINATOR,
+                    NUMERATOR,
+                    DENOMINATOR_H,
+                    NUMERATOR_H,
+                    G,
+                    H,
+                    Vn_tot,
+                    Yid,
+                ) = io_grad.GEN_MIMO_id(
+                    id_method,
+                    y,
+                    u,
+                    y_std,
+                    u_std,
+                    na,
+                    nb,
+                    nc,
+                    nd,
+                    nf,
+                    theta,
+                    tsample,
+                    max_iterations,
+                    stab_marg,
+                    stab_cons,
+                )
+                # recentering
+                Yid = data_recentering(Yid, y_cent, ylength)
+                # form model
+                model = io_optMIMO.GEN_MIMO_model(
+                    na,
+                    nb,
+                    nc,
+                    nd,
+                    nf,
+                    theta,
+                    tsample,
+                    NUMERATOR,
+                    DENOMINATOR,
+                    NUMERATOR_H,
+                    DENOMINATOR_H,
+                    G,
+                    H,
+                    Vn_tot,
+                    centering,
+                    y_cent,
+                    u_cent,
+                    ylength,
+                    Yid,
+                )
+
             else:
                 # error in writing the identification mode
                 raise ValueError(
@@ -1529,6 +1584,67 @@ def system_identification(
                     g_identif,
                     h_identif,
                     Vn, 
+                    centering,
+                    y_cent,
+                    u_cent,
+                    ylength,
+                    Yid,
+                )
+
+            elif OE_mod == "GRAD":
+                # no iteration on A, C, and D orders: rewrite na, nc, nd
+                na_ord = [0, 0]
+                nc_ord = [0, 0]
+                nd_ord = [0, 0]
+
+                from . import io_grad, io_opt
+
+                (
+                    na,
+                    nb,
+                    nc,
+                    nd,
+                    nf,
+                    theta,
+                    g_identif,
+                    h_identif,
+                    NUMERATOR,
+                    DENOMINATOR,
+                    Vn,
+                    Yid,
+                ) = io_grad.select_order_GEN(
+                    id_method,
+                    y[0],
+                    u[0],
+                    y_std,
+                    u_std,
+                    tsample,
+                    na_ord,
+                    nb_ord,
+                    nc_ord,
+                    nd_ord,
+                    nf_ord,
+                    delays,
+                    IC,
+                    max_iterations,
+                    stab_marg,
+                    stab_cons,
+                )
+                # recentering
+                Yid = data_recentering(Yid, y_cent, ylength)
+                model = io_opt.GEN_model(
+                    na,
+                    nb,
+                    nc,
+                    nd,
+                    nf,
+                    theta,
+                    tsample,
+                    NUMERATOR,
+                    DENOMINATOR,
+                    g_identif,
+                    h_identif,
+                    Vn,
                     centering,
                     y_cent,
                     u_cent,
